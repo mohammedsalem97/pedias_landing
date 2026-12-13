@@ -161,7 +161,7 @@ grid.innerHTML = apps.map(a => `
   <article class="app${a.k==='ar'?' main':''}" dir="${a.dir}">
     <div class="top">
       <img src="assets/icons/${a.k}.jpg" alt="" width="64" height="64">
-      <div><div class="lang">${a.lang}</div><div class="name">Quran Pedia</div>${a.k==="ar"?'<span class="star">التطبيق الأصلي</span>':""}</div>
+      <div><div class="lang">${a.lang}</div><div class="name">Quran Pedia</div></div>
     </div>
     <p class="tag">${a.tag}</p>
     <div class="strip">${(a.k==="ar"?[1,2,3,4,5]:[2,3,4,5]).map(n=>`<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
