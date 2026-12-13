@@ -74,6 +74,8 @@ h2{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:8px}
 .lang{font-size:1.25rem;font-weight:700;line-height:1.2}
 .name{font-size:.8rem;color:var(--mute)}
 .tag{color:var(--mute);font-size:.95rem;min-height:3em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.chips span{font-size:.75rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(47,191,143,.1);color:#bfe9d9}
 .strip{display:flex;gap:8px;direction:ltr;margin:2px -22px 0;padding:0 22px;overflow:hidden;mask-image:linear-gradient(90deg,#000 70%,transparent)}
 .strip img{width:84px;border-radius:12px;border:2px solid #1c2a25;transition:transform .4s}
 .app:hover .strip img{transform:translateY(-6px)}
@@ -139,6 +141,7 @@ const apps = [
   {k:"ar", dir:"rtl", lang:"العربية", tag:"أكبر مكتبة للقرآن الكريم والسنة النبوية وعلومهما.", gp:"quranpedia",
    ios:"https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%D9%8A%D8%A9-quranpedia/id6468603132"},
   {k:"en", dir:"ltr", lang:"English · Africa", tag:"The Quran in Africa's most spoken languages, plus useful tools.", gp:"pediaafrica",
+   chips:["Kiswahili","Hausa","አማርኛ","Afaan Oromoo","Soomaaliga","Yorùbá","Oluganda","English","العربية"],
    ios:"https://apps.apple.com/eg/app/quran-pedia-africa/id6797275033"},
   {k:"hi", dir:"ltr", lang:"हिन्दी", tag:"आधुनिक साधनों से अपनी भाषा में क़ुरआन सीखें।", gp:"pediaindia",
    ios:"https://apps.apple.com/eg/app/chat-decide-india/id6760993246"},
@@ -164,6 +167,7 @@ grid.innerHTML = apps.map(a => `
       <div><div class="lang">${a.lang}</div><div class="name">Quran Pedia</div></div>
     </div>
     <p class="tag">${a.tag}</p>
+    ${a.chips?`<div class="chips">${a.chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}
     <div class="strip">${(a.k==="ar"?[1,2,3,4,5]:[2,3,4,5]).map(n=>`<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
     <div class="btns">
       <a class="btn" href="${GP}${a.gp}" target="_blank" rel="noopener">${playIcon}Google Play</a>
