@@ -292,6 +292,11 @@
         font-size: 0.8rem;
         color: var(--mute);
       }
+      .ar {
+        color: var(--gold);
+        font-size: 0.85rem;
+        margin-bottom: -6px;
+      }
       .tag {
         color: var(--mute);
         font-size: 0.95rem;
@@ -506,8 +511,9 @@
         {
           k: "en",
           dir: "ltr",
-          lang: "English · Africa",
+          lang: "Africa",
           tag: "The Quran in Africa's most spoken languages, plus useful tools.",
+          ar: "القرآن بأشهر اللغات الأفريقية، مع أدوات.",
           gp: "pediaafrica",
           chips: [
             "Kiswahili",
@@ -527,6 +533,7 @@
           dir: "ltr",
           lang: "हिन्दी",
           tag: "आधुनिक साधनों से अपनी भाषा में क़ुरआन सीखें।",
+          ar: "القرآن باللغة الهندية، مع أدوات حديثة.",
           gp: "pediaindia",
           ios: "https://apps.apple.com/eg/app/chat-decide-india/id6760993246",
         },
@@ -535,6 +542,7 @@
           dir: "ltr",
           lang: "Español",
           tag: "El Corán en español, con herramientas para tu día.",
+          ar: "القرآن باللغة الإسبانية، مع أدوات ليومك.",
           gp: "pediaspaniol",
           ios: "https://apps.apple.com/eg/app/quran-pedia-espa%C3%B1ol/id6802988039",
         },
@@ -543,6 +551,7 @@
           dir: "ltr",
           lang: "Português",
           tag: "O Alcorão em português, com ferramentas para o dia a dia.",
+          ar: "القرآن باللغة البرتغالية، مع أدوات ليومك.",
           gp: "pediaportogues",
           ios: "https://apps.apple.com/eg/app/quran-pedia-portugu%C3%AAs/id6804139854",
         },
@@ -551,6 +560,7 @@
           dir: "ltr",
           lang: "中文",
           tag: "中文古兰经百科，您日常生活的完美伴侣。",
+          ar: "القرآن باللغة الصينية، رفيقك في حياتك اليومية.",
           gp: "pediachinese",
           ios: "https://apps.apple.com/us/app/%E5%8F%A4%E5%85%B0%E7%BB%8F%E7%99%BE%E7%A7%91-quran-pedia/id6808957327",
         },
@@ -559,6 +569,7 @@
           dir: "ltr",
           lang: "ไทย",
           tag: "สารานุกรมอัลกุรอานภาษาไทย เพื่อนคู่ใจในทุกวัน",
+          ar: "القرآن باللغة التايلاندية، رفيقك كل يوم.",
           gp: "pediathai",
           ios: "https://apps.apple.com/us/app/%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%AD-%E0%B8%A5%E0%B8%81-%E0%B8%A3%E0%B8%AD%E0%B8%B2%E0%B8%99-quran-pedia/id6810059896",
         },
@@ -567,6 +578,7 @@
           dir: "ltr",
           lang: "Filipino",
           tag: "Ang Quran sa Filipino, kasama mo buong araw.",
+          ar: "القرآن باللغة الفلبينية، معك طوال اليوم.",
           gp: "pediafilipino",
           ios: "https://apps.apple.com/us/app/quran-pedia-filipino/id6810501369",
         },
@@ -585,6 +597,7 @@
       <img src="assets/icons/${a.k}.jpg" alt="" width="64" height="64">
       <div><div class="lang">${a.lang}</div><div class="name">Quran Pedia</div></div>
     </div>
+    ${a.ar ? `<p class="ar" dir="rtl" lang="ar">${a.ar}</p>` : ""}
     ${a.chips ? `<div class="chips" title="${a.tag}"><div class="track">${[...a.chips, ...a.chips].map((c) => `<span>${c}</span>`).join("")}</div></div>` : `<p class="tag">${a.tag}</p>`}
     <div class="strip">${(a.k === "ar" ? [1, 2, 3, 4, 5] : [2, 3, 4, 5]).map((n) => `<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
     <div class="btns">
