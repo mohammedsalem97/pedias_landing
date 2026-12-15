@@ -33,6 +33,7 @@ QuranPedia is a family of Quran encyclopedia apps, one per language. This repo i
 | <img src="assets/icons/zh.jpg" width="48" height="48" alt="中文"> | 中文 | [`com.osoulcenter.pediachinese`](https://play.google.com/store/apps/details?id=com.osoulcenter.pediachinese) |
 | <img src="assets/icons/th.jpg" width="48" height="48" alt="ไทย"> | ไทย | [`com.osoulcenter.pediathai`](https://play.google.com/store/apps/details?id=com.osoulcenter.pediathai) |
 | <img src="assets/icons/fil.jpg" width="48" height="48" alt="Filipino"> | Filipino | [`com.osoulcenter.pediafilipino`](https://play.google.com/store/apps/details?id=com.osoulcenter.pediafilipino) |
+| <img src="assets/icons/ms.jpg" width="48" height="48" alt="Bahasa Melayu"> | Bahasa Melayu | [`com.osoulcenter.pediamalysi`](https://play.google.com/store/apps/details?id=com.osoulcenter.pediamalysi) |
 
 The Africa app covers Kiswahili, Hausa, Amharic, Afaan Oromoo, Somali, Yorùbá, Luganda, English and Arabic.
 
