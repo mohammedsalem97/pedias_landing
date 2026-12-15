@@ -478,7 +478,7 @@
         </div>
         <div class="phones" aria-hidden="true">
           <div class="phone"><img src="assets/shots/en-1.jpg" alt="" /></div>
-          <div class="phone"><img src="assets/shots/ar-1.jpg" alt="" /></div>
+          <div class="phone"><img src="assets/shots/ar-hero.jpg" alt="" /></div>
           <div class="phone"><img src="assets/shots/zh-1.jpg" alt="" /></div>
         </div>
       </div>
@@ -608,7 +608,7 @@
     </div>
     ${a.ar ? `<p class="ar" dir="rtl" lang="ar">${a.ar}</p>` : ""}
     ${a.chips ? `<div class="chips" title="${a.tag}"><div class="track">${[...a.chips, ...a.chips].map((c) => `<span>${c}</span>`).join("")}</div></div>` : `<p class="tag">${a.tag}</p>`}
-    <div class="strip">${(a.k === "ar" ? [1, 2, 3, 4, 5] : [2, 3, 4, 5]).map((n) => `<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
+    <div class="strip">${(a.k === "ar" ? [1, 2, 3, 4, 5, 6] : [2, 3, 4, 5]).map((n) => `<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
     <div class="btns">
       <a class="btn" href="${GP}${a.gp}" target="_blank" rel="noopener">${playIcon}Google Play</a>
       <a class="btn" href="${a.ios}" target="_blank" rel="noopener">${appleIcon}App Store</a>
