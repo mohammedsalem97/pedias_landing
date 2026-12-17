@@ -371,6 +371,9 @@
         margin-top: auto;
         direction: ltr;
       }
+      .btn:only-child {
+        grid-column: 1 / -1;
+      }
       .btn {
         display: flex;
         align-items: center;
@@ -591,6 +594,22 @@
           gp: "pediamalysi",
           ios: "https://apps.apple.com/us/app/quran-pedia-malaysia/id6844581218",
         },
+        {
+          k: "tr",
+          dir: "ltr",
+          lang: "Türkçe",
+          tag: "Kur'an Türkçe, her gün yanınızda.",
+          ar: "القرآن باللغة التركية، رفيقك كل يوم.",
+          gp: "pediaturkish",
+        },
+        {
+          k: "id",
+          dir: "ltr",
+          lang: "Bahasa Indonesia",
+          tag: "Al-Qur'an dalam Bahasa Indonesia, teman harian Anda.",
+          ar: "القرآن باللغة الإندونيسية، رفيقك كل يوم.",
+          gp: "pediaindonisia",
+        },
       ];
       const playIcon =
         '<svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.2-.5.6-.5 1.1v18.2c0 .5.2.9.5 1.1l10.2-10.2L3.6 1.8zm11.2 9.2l2.9-2.9L5.2 1.3l9.6 9.7zm0 2l-9.6 9.7 12.5-6.8-2.9-2.9zm4.2-3.3l-2.2 1.3 2.5 2.5 1.6-.9c.9-.5.9-1.4 0-1.9L19 9.7z"/></svg>';
@@ -611,7 +630,7 @@
     <div class="strip">${(a.k === "ar" ? [1, 2, 3, 4, 5, 6] : [2, 3, 4, 5]).map((n) => `<img loading="lazy" src="assets/shots/${a.k}-${n}.jpg" alt="">`).join("")}</div>
     <div class="btns">
       <a class="btn" href="${GP}${a.gp}" target="_blank" rel="noopener">${playIcon}Google Play</a>
-      <a class="btn" href="${a.ios}" target="_blank" rel="noopener">${appleIcon}App Store</a>
+      ${a.ios ? `<a class="btn" href="${a.ios}" target="_blank" rel="noopener">${appleIcon}App Store</a>` : ""}
     </div>
   </article>`,
         )
