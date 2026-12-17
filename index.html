@@ -449,6 +449,45 @@
           padding: 48px 0;
         }
       }
+      /* splash: app icons orbit, then spiral into the Arabic logo */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: radial-gradient(circle at 50% 50%, #0f2a23, var(--bg) 70%);
+        cursor: pointer;
+        overflow: hidden;
+      }
+      #splash img,
+      #splash .ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(48px, 12vmin, 72px);
+        height: clamp(48px, 12vmin, 72px);
+        border-radius: 22%;
+        object-fit: cover;
+        opacity: 0;
+        will-change: transform, opacity;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+      #splash .ar,
+      #splash .ring {
+        width: clamp(72px, 17vmin, 104px);
+        height: clamp(72px, 17vmin, 104px);
+        z-index: 2;
+      }
+      #splash .ar {
+        box-shadow:
+          0 0 40px rgba(226, 180, 90, 0.35),
+          0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+      #splash .ring {
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        box-shadow: none;
+        z-index: 1;
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
@@ -466,6 +505,104 @@
     </style>
   </head>
   <body>
+    <script>
+      // Splash: once per session; skipped for reduced motion. Add ?splash to the URL to force it.
+      (() => {
+        const force = location.search.includes("splash");
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("splash") === "1";
+          sessionStorage.setItem("splash", "1");
+        } catch (e) {}
+        if (!force && (seen || matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+
+        const keys = ["en", "es", "fil", "hi", "id", "ms", "pt", "th", "tr", "zh"];
+        const clamp = (x) => Math.min(1, Math.max(0, x));
+        const eIn = (x) => x * x * x;
+        const eOut = (x) => 1 - Math.pow(1 - x, 3);
+        const eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const T = 2.0; // orbit + spiral-in, then a shared 1.2s finale
+
+        const root = document.documentElement;
+        const splash = document.createElement("div");
+        splash.id = "splash";
+        splash.setAttribute("aria-hidden", "true");
+        const img = (k, cls) => {
+          const i = new Image();
+          i.src = `assets/icons/${k}.jpg`;
+          i.alt = "";
+          if (cls) i.className = cls;
+          splash.append(i);
+          return i;
+        };
+        const icons = keys.map((k) => img(k));
+        const ring = document.createElement("div");
+        ring.className = "ring";
+        splash.append(ring);
+        const ar = img("ar", "ar");
+        document.body.append(splash);
+        root.style.overflow = "hidden";
+
+        const set = (e, x, y, s, o) => {
+          e.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
+          e.style.opacity = o;
+        };
+        let raf, done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          cancelAnimationFrame(raf);
+          splash.remove();
+          root.style.overflow = "";
+        };
+        const skip = () => {
+          if (done) return;
+          cancelAnimationFrame(raf);
+          splash.style.transition = "opacity .3s";
+          splash.style.opacity = "0";
+          setTimeout(finish, 300);
+        };
+        splash.addEventListener("click", skip);
+        addEventListener("keydown", skip, { once: true });
+
+        const start = () => {
+          if (done) return;
+          const W = innerWidth, H = innerHeight;
+          const R = Math.min(W, H) * 0.36, D = Math.hypot(W, H) / 2;
+          const n = icons.length, t0 = performance.now();
+          const frame = (now) => {
+            const t = (now - t0) / 1000;
+            if (t < T) {
+              const c = eIn(clamp((t - 0.8) / 1.1)); // spiral-in progress
+              icons.forEach((e, i) => {
+                const ap = clamp((t - i * 0.05) / 0.4); // staggered appear
+                const a = (i / n) * 2 * Math.PI - Math.PI / 2 + 1.5 * t + 1.6 * t * t;
+                const r = R * (0.6 + 0.4 * eOut(ap)) * (1 - c);
+                set(e, Math.cos(a) * r, Math.sin(a) * r, (0.3 + 0.7 * eOut(ap)) * (1 - 0.6 * c), clamp(ap * 3) * (1 - clamp((c - 0.85) * 7)));
+              });
+              const g = eOut(clamp((t - 1.2) / 0.8));
+              set(ar, 0, 0, 0.5 + 0.5 * g, g);
+            } else {
+              // finale: logo pulses, gold ring ripples, page opens as a circle from the logo
+              const f = t - T;
+              icons.forEach((e) => (e.style.opacity = 0));
+              const s = f < 0.35 ? 1 + 0.4 * eOut(f / 0.35) : 1.4 + 5 * eIn(clamp((f - 0.35) / 0.6));
+              set(ar, 0, 0, s, 1 - clamp((f - 0.4) / 0.4));
+              set(ring, 0, 0, 1 + 2.5 * eOut(clamp((f - 0.2) / 0.6)), f < 0.2 ? 0 : 0.9 * (1 - clamp((f - 0.2) / 0.6)));
+              const h = (D * eIO(clamp((f - 0.3) / 0.8))).toFixed(1);
+              const m = `radial-gradient(circle at 50% 50%, transparent ${h}px, #000 ${+h + 1}px)`;
+              splash.style.maskImage = splash.style.webkitMaskImage = m;
+              if (f > 1.2) return finish();
+            }
+            raf = requestAnimationFrame(frame);
+          };
+          raf = requestAnimationFrame(frame);
+        };
+        // wait for the icons (max 1.5s) so they never pop in half-loaded
+        const ready = [...icons, ar].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+        Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 1500))]).then(start);
+      })();
+    </script>
     <div class="glow"><i></i><i></i></div>
 
     <header class="hero">
